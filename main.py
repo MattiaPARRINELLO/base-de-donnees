@@ -330,10 +330,10 @@ def lancer_jeu(db):
         waves = lancer_combat_a_mort(db, joueur, equipe)
         joueur.waves = waves
         afficher_score(joueur)
-        afficher_leaderboard_joueur(db, joueur.to_db_score())
+        enregistrer_score(db, joueur.to_db_score())
+        afficher_leaderboard(db)
         if not replay():
             break
-    enregistrer_score(db, joueur.to_db_score())
 
 
 def replay():
@@ -463,12 +463,6 @@ def afficher_leaderboard(db):
     scores = get_top_scores(scores_db)
     afficher_scores(scores)
 
-
-def afficher_leaderboard_joueur(db, player):
-    scores_db = get_score_db(db)
-    scores_db.append(player)
-    scores = get_top_scores(scores_db)
-    afficher_scores(scores)
 
 
 main()
