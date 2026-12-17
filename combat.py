@@ -27,7 +27,12 @@ def selectionner_monstre_aleatoire(monstres):
 # 	retourner est equipe en vie ?
 def lancer_vague(joueur, equipe, monstre):
     while predicats.est_entite_en_vie(monstre) and predicats.est_equipe_en_vie(equipe):
-        # TODO: Affichage RICH
+        # Affichage RICH du tour
+        #   Pour chaque evenement :
+        #     Effacer l'ecran
+        #     Afficher l'etat de l'equipe et du monstre
+        #     Afficher le message de l'evenement
+        #     Attendre pour laisser lire
         evenements = []
 
         membres_en_vie = recuperer_membres_en_vie(equipe)
