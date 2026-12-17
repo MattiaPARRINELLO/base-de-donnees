@@ -8,6 +8,18 @@ from equipe import creer_equipe
 from joueur import creer_joueur
 
 
+# Vagues, monstres par vague et difficulte
+#   Recuperer la difficulte choisie (collection difficulty)
+#   Pour chaque vague de la collection vagues :
+#     Recuperer les monstres de la vague (vague_monsters)
+#     Pour chaque monstre de la vague :
+#       Lancer une vague contre le monstre
+#       Si l'equipe n'est plus en vie : arreter
+#     Passer a la vague suivante
+#   Renvoyer le numero de la derniere vague gagnee
+# Mode temps reel : a preciser avec le prof
+
+
 def lancer_combat_a_mort(db, joueur, equipe):
     monstres = bdd.recuperer_monstres_db(db)
     joueur.actual_wave = 1
