@@ -56,19 +56,24 @@ def recuperer_membres_en_vie(equipe):
     return membres_en_vie
 
 
-# Choisir la cible quand on attaque
-#   Recuperer les monstres en vie
-#   Si un seul monstre : le renvoyer
-#   Sinon :
-#     Afficher les monstres numerotes (nom, hp)
-#     Demander un choix valide (menu)
-#     Renvoyer le monstre choisi
+# choisir_cible(monstres)
+#   monstres_en_vie <- monstres encore en vie
+#   SI un seul monstre en vie
+#     renvoyer ce monstre
+#   FIN SI
+#   options <- "nom - HP" de chaque monstre en vie
+#   choix <- demander un choix valide parmi options
+#   renvoyer monstres_en_vie[choix]
 #
-# Dans equipe_attaque_monstre :
-#   Pour chaque membre de l'equipe en vie
-#     cible = choisir_cible(monstres en vie)
-#     si la cible est en vie
-#       evenement = infliger_degats(membre, cible)
+# equipe_attaque_monstre(membres_en_vie, monstres)
+#   evenements <- liste vide
+#   POUR chaque membre en vie
+#     cible <- choisir_cible(monstres)
+#     SI cible en vie
+#       evenements <- evenements + degats infliges (message, team, monster)
+#     FIN SI
+#   FIN POUR
+#   renvoyer evenements
 
 
 def equipe_attaque_monstre(membres_en_vie, monstre):
