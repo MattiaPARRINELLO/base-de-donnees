@@ -1,6 +1,18 @@
 import bdd
 
 
+# Equipements et objets
+#   Le joueur a un inventaire (liste d'items ramasses)
+#   Un item vient de la collection items (rarete : rarities, effets : item_effects)
+#   Ramasser le butin d'un monstre tue (monster_drops)
+#   Equiper un item :
+#     Verifier qu'il est dans l'inventaire
+#     Appliquer ses effets aux stats du personnage
+#   Desequiper un item :
+#     Retirer ses effets des stats du personnage
+#   Afficher l'inventaire numerote
+
+
 class Joueur:
     def __init__(self, name):
         self.name = name
