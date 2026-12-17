@@ -77,7 +77,9 @@ def est_nom_valide(nom, db):
 
 
 def est_nom_unique(nom, db):
-    if db["scores"].find_one({"player_name": nom}):
+    if db["scores"].find_one(
+        {"$or": [{"player_name": nom}, {"username": nom}]}
+    ):
         return False
     return True
 
@@ -394,7 +396,7 @@ client = pymongo.MongoClient(os.getenv("MONGO_URL"))
 
 
 def connect_db():
-    db = client["game_db"]
+    db = client[os.getenv("MONGO_DB", "jeu_cli")]
     return db
 
 
@@ -448,7 +450,12 @@ def get_top_scores(list_scores):
 
 
 def get_score_db(db):
-    return list(db.scores.find())
+    scores = []
+    for score in db.scores.find():
+        if "player_name" not in score and "username" in score:
+            score["player_name"] = score["username"]
+        scores.append(score)
+    return scores
 
 
 def afficher_leaderboard(db):
