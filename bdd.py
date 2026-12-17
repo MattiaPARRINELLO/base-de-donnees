@@ -41,3 +41,13 @@ def est_nom_unique(nom, db):
     if db["scores"].find_one({"$or": [{"player_name": nom}, {"username": nom}]}):  # noqa: SIM103
         return False
     return True
+
+
+# Sauvegarde et reprise de partie (collection saves)
+#   sauvegarder_partie(db, joueur, equipe, vague) :
+#     Enregistrer le nom du joueur
+#     Enregistrer l'equipe et ses stats
+#     Enregistrer la vague en cours
+#
+#   charger_partie(db, nom) :
+#     Retrouver la derniere
