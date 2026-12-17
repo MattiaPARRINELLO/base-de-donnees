@@ -43,11 +43,10 @@ def est_nom_unique(nom, db):
     return True
 
 
-# Sauvegarde et reprise de partie (collection saves)
-#   sauvegarder_partie(db, joueur, equipe, vague) :
-#     Enregistrer le nom du joueur
-#     Enregistrer l'equipe et ses stats
-#     Enregistrer la vague en cours
+# sauvegarder_partie(db, joueur, equipe, vague)
+#   ecrire dans saves : nom du joueur, equipe, vague en cours
 #
-#   charger_partie(db, nom) :
-#     Retrouver la derniere
+# charger_partie(db, nom)
+#   sauvegarde <- derniere sauvegarde du joueur
+#   SI aucune sauvegarde
+
