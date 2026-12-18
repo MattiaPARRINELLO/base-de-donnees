@@ -31,7 +31,7 @@ def lancer_vague(joueur, equipe, monstre):
 
         membres_en_vie = recuperer_membres_en_vie(equipe)
 
-        evenements += equipe_attaque_monstre(membres_en_vie, monstre)
+        evenements += equipe_attaque_monstre(membres_en_vie, [monstre])
         evenements += monstre_attaque_equipe(monstre, equipe)
 
         affichage.afficher_evenements(joueur, evenements)
@@ -94,15 +94,16 @@ def choisir_cible(monstres):
 #   renvoyer evenements
 
 
-def equipe_attaque_monstre(membres_en_vie, monstre):
+def equipe_attaque_monstre(membres_en_vie, monstres):
     evenements = []
     for membre in membres_en_vie:
-        if predicats.est_entite_en_vie(monstre):
+        cible = choisir_cible(monstres)
+        if predicats.est_entite_en_vie(cible):
             evenements.append(
                 {
-                    "message": infliger_degats(membre, monstre),
+                    "message": infliger_degats(membre, cible),
                     "team": copy_team(membres_en_vie),
-                    "monster": copy_entity(monstre),
+                    "monster": copy_entity(cible),
                 }
             )
     return evenements
