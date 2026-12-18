@@ -10,17 +10,22 @@ from joueur import creer_joueur
 
 # lancer_combat_a_mort(db, joueur, equipe)
 #   joueur.actual_wave <- 1
-#   vagues <- toutes les vagues triees par numero
-#   POUR chaque vague
-#     monstres <- monstres de la vague
-#     POUR chaque monstre
-#       SI lancer_vague(joueur, equipe, monstre) est faux
-#         renvoyer joueur.actual_wave - 1
-#       FIN SI
-#     FIN POUR
+#   POUR chaque vague de recuperer_vagues(db)
+#     SI pas jouer_vague(db, joueur, equipe, vague)
+#       renvoyer joueur.actual_wave - 1
+#     FIN SI
 #     joueur.actual_wave <- joueur.actual_wave + 1
 #   FIN POUR
 #   renvoyer joueur.actual_wave
+#
+# jouer_vague(db, joueur, equipe, vague)
+#   POUR chaque monstre de recuperer_monstres_vague(db, vague)
+#     SI pas lancer_vague(joueur, equipe, monstre)
+#       renvoyer False
+#     FIN SI
+#   FIN POUR
+#   renvoyer True
+#
 # Mode temps reel : a preciser avec le prof
 
 
