@@ -75,25 +75,6 @@ def choisir_cible(monstres):
     return monstres_en_vie[choix]
 
 
-# choisir_cible(monstres)
-#   monstres_en_vie <- filtrer_monstres_en_vie(monstres)
-#   SI un seul monstre en vie
-#     renvoyer ce monstre
-#   FIN SI
-#   choix <- demander_choix_cible(monstres_en_vie)
-#   renvoyer monstres_en_vie[choix]
-#
-# equipe_attaque_monstre(membres_en_vie, monstres)
-#   evenements <- liste vide
-#   POUR chaque membre en vie
-#     cible <- choisir_cible(monstres)
-#     SI cible en vie
-#       evenements <- evenements + creer_evenement(membre, cible)
-#     FIN SI
-#   FIN POUR
-#   renvoyer evenements
-
-
 def equipe_attaque_monstre(membres_en_vie, monstres):
     evenements = []
     for membre in membres_en_vie:
