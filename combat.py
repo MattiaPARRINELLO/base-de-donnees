@@ -99,14 +99,16 @@ def equipe_attaque_monstre(membres_en_vie, monstres):
     for membre in membres_en_vie:
         cible = choisir_cible(monstres)
         if predicats.est_entite_en_vie(cible):
-            evenements.append(
-                {
-                    "message": infliger_degats(membre, cible),
-                    "team": copy_team(membres_en_vie),
-                    "monster": copy_entity(cible),
-                }
-            )
+            evenements.append(creer_evenement(membre, cible, membres_en_vie))
     return evenements
+
+
+def creer_evenement(atk, cible, membres_en_vie):
+    return {
+        "message": infliger_degats(atk, cible),
+        "team": copy_team(membres_en_vie),
+        "monster": copy_entity(cible),
+    }
 
 
 def choose_target_in_team(equipe):
