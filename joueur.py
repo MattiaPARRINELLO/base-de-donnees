@@ -1,16 +1,33 @@
 import bdd
 
 
-# Equipements et objets
-#   Le joueur a un inventaire (liste d'items ramasses)
-#   Un item vient de la collection items (rarete : rarities, effets : item_effects)
-#   Ramasser le butin d'un monstre tue (monster_drops)
-#   Equiper un item :
-#     Verifier qu'il est dans l'inventaire
-#     Appliquer ses effets aux stats du personnage
-#   Desequiper un item :
-#     Retirer ses effets des stats du personnage
-#   Afficher l'inventaire numerote
+# Joueur.inventaire <- liste vide
+# Joueur.equipements <- liste vide
+#
+# equiper(item)
+#   SI item absent de l'inventaire
+#     renvoyer False
+#   FIN SI
+#   ajouter item aux equipements
+#   POUR chaque effet de item
+#     appliquer l'effet aux stats
+#   FIN POUR
+#
+# desequiper(item)
+#   SI item absent des equipements
+#     renvoyer False
+#   FIN SI
+#   retirer item des equipements
+#   POUR chaque effet de item
+#     retirer l'effet des stats
+#   FIN POUR
+#
+# ramasser_butin(monstre)
+#   POUR chaque drop possible du monstre
+#     SI tirage aleatoire reussi
+#       ajouter le drop a l'inventaire
+#     FIN SI
+#   FIN POUR
 
 
 class Joueur:
