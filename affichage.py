@@ -45,7 +45,7 @@ def afficher_scores(scores):
 
 def creer_titre_tour(player):
     Title = f"Tour de {player.name} - Vague {player.actual_wave}"
-    en_tete = Panel(Align.center(Title, style=f"bold blue"), border_style="blue")
+    en_tete = Panel(Align.center(Title, style="bold blue"), border_style="blue")
     return en_tete
 
 
