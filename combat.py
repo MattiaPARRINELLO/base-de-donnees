@@ -67,6 +67,14 @@ def demander_choix_cible(monstres_en_vie):
     return choix - 1
 
 
+def choisir_cible(monstres):
+    monstres_en_vie = filtrer_monstres_en_vie(monstres)
+    if len(monstres_en_vie) == 1:
+        return monstres_en_vie[0]
+    choix = demander_choix_cible(monstres_en_vie)
+    return monstres_en_vie[choix]
+
+
 # choisir_cible(monstres)
 #   monstres_en_vie <- filtrer_monstres_en_vie(monstres)
 #   SI un seul monstre en vie
