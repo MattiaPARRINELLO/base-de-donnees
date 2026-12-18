@@ -44,9 +44,8 @@ def est_nom_unique(nom, db):
 
 
 # sauvegarder_partie(db, joueur, equipe, vague)
-#   ecrire dans saves : nom du joueur, equipe, vague en cours
+#   ecrire_sauvegarde(db, joueur.name, equipe, vague)
 #
 # charger_partie(db, nom)
-#   sauvegarde <- derniere sauvegarde du joueur
+#   sauvegarde <- derniere_sauvegarde(db, nom)
 #   SI aucune sauvegarde
-
