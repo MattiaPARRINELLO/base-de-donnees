@@ -8,15 +8,19 @@ from equipe import creer_equipe
 from joueur import creer_joueur
 
 
-# Vagues, monstres par vague et difficulte
-#   Recuperer la difficulte choisie (collection difficulty)
-#   Pour chaque vague de la collection vagues :
-#     Recuperer les monstres de la vague (vague_monsters)
-#     Pour chaque monstre de la vague :
-#       Lancer une vague contre le monstre
-#       Si l'equipe n'est plus en vie : arreter
-#     Passer a la vague suivante
-#   Renvoyer le numero de la derniere vague gagnee
+# lancer_combat_a_mort(db, joueur, equipe)
+#   joueur.actual_wave <- 1
+#   vagues <- toutes les vagues triees par numero
+#   POUR chaque vague
+#     monstres <- monstres de la vague
+#     POUR chaque monstre
+#       SI lancer_vague(joueur, equipe, monstre) est faux
+#         renvoyer joueur.actual_wave - 1
+#       FIN SI
+#     FIN POUR
+#     joueur.actual_wave <- joueur.actual_wave + 1
+#   FIN POUR
+#   renvoyer joueur.actual_wave
 # Mode temps reel : a preciser avec le prof
 
 
