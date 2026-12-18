@@ -57,6 +57,16 @@ def filtrer_monstres_en_vie(monstres):
     return monstres_en_vie
 
 
+def demander_choix_cible(monstres_en_vie):
+    from saisie import error_message_choice, get_valid_choice
+
+    options = [f"{m['name']} - HP: {m['hp']}" for m in monstres_en_vie]
+    choix = get_valid_choice(
+        "Choisissez une cible: ", options, error_message_choice
+    )
+    return choix - 1
+
+
 # choisir_cible(monstres)
 #   monstres_en_vie <- filtrer_monstres_en_vie(monstres)
 #   SI un seul monstre en vie
