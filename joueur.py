@@ -8,24 +8,22 @@ import bdd
 #   SI item absent de l'inventaire
 #     renvoyer False
 #   FIN SI
-#   ajouter item aux equipements
-#   POUR chaque effet de item
-#     appliquer l'effet aux stats
-#   FIN POUR
+#   ajouter_equipement(item)
+#   appliquer_effets(item)
+#   renvoyer True
 #
 # desequiper(item)
 #   SI item absent des equipements
 #     renvoyer False
 #   FIN SI
-#   retirer item des equipements
-#   POUR chaque effet de item
-#     retirer l'effet des stats
-#   FIN POUR
+#   retirer_equipement(item)
+#   retirer_effets(item)
+#   renvoyer True
 #
 # ramasser_butin(monstre)
 #   POUR chaque drop possible du monstre
-#     SI tirage aleatoire reussi
-#       ajouter le drop a l'inventaire
+#     SI tirage_reussi(drop)
+#       ajouter a l'inventaire
 #     FIN SI
 #   FIN POUR
 
