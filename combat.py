@@ -49,6 +49,14 @@ def recuperer_membres_en_vie(equipe):
     return membres_en_vie
 
 
+def filtrer_monstres_en_vie(monstres):
+    monstres_en_vie = []
+    for monstre in monstres:
+        if predicats.est_entite_en_vie(monstre):
+            monstres_en_vie.append(monstre)
+    return monstres_en_vie
+
+
 # choisir_cible(monstres)
 #   monstres_en_vie <- filtrer_monstres_en_vie(monstres)
 #   SI un seul monstre en vie
