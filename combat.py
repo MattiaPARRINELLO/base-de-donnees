@@ -3,6 +3,7 @@ import random
 
 import affichage
 import predicats
+from saisie import error_message_choice, get_valid_choice
 
 
 def selectionner_monstre_aleatoire(monstres):
@@ -58,8 +59,6 @@ def filtrer_monstres_en_vie(monstres):
 
 
 def demander_choix_cible(monstres_en_vie):
-    from saisie import error_message_choice, get_valid_choice
-
     options = [f"{m['name']} - HP: {m['hp']}" for m in monstres_en_vie]
     choix = get_valid_choice(
         "Choisissez une cible: ", options, error_message_choice
