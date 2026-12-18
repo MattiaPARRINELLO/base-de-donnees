@@ -69,6 +69,8 @@ def demander_choix_cible(monstres_en_vie):
 
 def choisir_cible(monstres):
     monstres_en_vie = filtrer_monstres_en_vie(monstres)
+    if not monstres_en_vie:
+        return None
     if len(monstres_en_vie) == 1:
         return monstres_en_vie[0]
     choix = demander_choix_cible(monstres_en_vie)
@@ -79,6 +81,8 @@ def equipe_attaque_monstre(membres_en_vie, monstres):
     evenements = []
     for membre in membres_en_vie:
         cible = choisir_cible(monstres)
+        if cible is None:
+            break
         if predicats.est_entite_en_vie(cible):
             evenements.append(creer_evenement(membre, cible, membres_en_vie))
     return evenements
