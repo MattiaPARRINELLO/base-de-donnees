@@ -60,12 +60,11 @@ def recuperer_membres_en_vie(equipe):
 
 
 # choisir_cible(monstres)
-#   monstres_en_vie <- monstres encore en vie
+#   monstres_en_vie <- filtrer_monstres_en_vie(monstres)
 #   SI un seul monstre en vie
 #     renvoyer ce monstre
 #   FIN SI
-#   options <- "nom - HP" de chaque monstre en vie
-#   choix <- demander un choix valide parmi options
+#   choix <- demander_choix_cible(monstres_en_vie)
 #   renvoyer monstres_en_vie[choix]
 #
 # equipe_attaque_monstre(membres_en_vie, monstres)
@@ -73,7 +72,7 @@ def recuperer_membres_en_vie(equipe):
 #   POUR chaque membre en vie
 #     cible <- choisir_cible(monstres)
 #     SI cible en vie
-#       evenements <- evenements + degats infliges (message, team, monster)
+#       evenements <- evenements + creer_evenement(membre, cible)
 #     FIN SI
 #   FIN POUR
 #   renvoyer evenements
