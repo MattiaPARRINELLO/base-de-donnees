@@ -49,3 +49,9 @@ def est_nom_unique(nom, db):
 # charger_partie(db, nom)
 #   sauvegarde <- derniere_sauvegarde(db, nom)
 #   SI aucune sauvegarde
+#     renvoyer None
+#   FIN SI
+#   joueur <- reconstruire_joueur(sauvegarde)
+#   equipe <- reconstruire_equipe(sauvegarde)
+#   vague <- sauvegarde["vague"]
+#   renvoyer joueur, equipe, vague
